@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "idRequisicao",
+    "ofertas",
+    "ranking"
+  ],
+  "properties": {
+    "idRequisicao": {
+      "type": "string"
+    },
+    "ofertas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "idOfertaHub",
+          "produto",
+          "tipo",
+          "financeiro",
+          "precificacao",
+          "elegibilidade",
+          "score"
+        ],
+        "properties": {
+          "idOfertaHub": {
+            "type": "string"
+          },
+          "produto": {
+            "type": "object",
+            "required": [
+              "codigoProduto",
+              "provedor"
+            ],
+            "properties": {
+              "codigoProduto": {
+                "type": "string"
+              },
+              "provedor": {
+                "type": "string"
+              }
+            }
+          },
+          "tipo": {
+            "type": "string"
+          },
+          "financeiro": {
+            "type": "object",
+            "required": [
+              "valor",
+              "prazoMeses",
+              "parcela",
+              "moeda"
+            ],
+            "properties": {
+              "valor": {
+                "type": "number"
+              },
+              "prazoMeses": {
+                "type": "integer"
+              },
+              "parcela": {
+                "type": "number"
+              },
+              "moeda": {
+                "type": "string"
+              }
+            }
+          },
+          "precificacao": {
+            "type": "object",
+            "required": [
+              "taxaMensal",
+              "aprAnual",
+              "cetAnual"
+            ],
+            "properties": {
+              "taxaMensal": {
+                "type": "number"
+              },
+              "aprAnual": {
+                "type": "number"
+              },
+              "cetAnual": {
+                "type": "number"
+              }
+            }
+          },
+          "tarifas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "codigo",
+                "valor"
+              ],
+              "properties": {
+                "codigo": {
+                  "type": "string"
+                },
+                "valor": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "elegibilidade": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "motivos": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "score": {
+            "type": "object",
+            "required": [
+              "scoreFinal",
+              "detalhamento"
+            ],
+            "properties": {
+              "scoreFinal": {
+                "type": "number"
+              },
+              "detalhamento": {
+                "type": "object",
+                "properties": {
+                  "scorePreco": {
+                    "type": "number"
+                  },
+                  "scoreParcela": {
+                    "type": "number"
+                  },
+                  "scorePrazo": {
+                    "type": "number"
+                  },
+                  "scoreRisco": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ranking": {
+      "type": "object",
+      "required": [
+        "estrategia",
+        "ordenacao"
+      ],
+      "properties": {
+        "estrategia": {
+          "type": "string"
+        },
+        "ordenacao": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "avisos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

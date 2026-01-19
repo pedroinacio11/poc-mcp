@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: Produto X - API de Ofertas (PoC)
+  version: 0.1.0
+paths:
+  /ofertas:
+    get:
+      parameters:
+        - in: query
+          name: cpf
+          required: true
+          schema: { type: string }
+        - in: query
+          name: valor
+          required: false
+          schema: { type: number }
+      responses:
+        "200":
+          description: ofertas do Produto X
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [itens]
+                properties:
+                  itens:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, valorMaximo, prazo, taxaMensal, parcela, elegivel]
+                      properties:
+                        id: { type: string }
+                        valorMaximo: { type: number }
+                        prazo: { type: integer }
+                        taxaMensal: { type: number }
+                        parcela: { type: number }
+                        elegivel: { type: boolean }
+                        cetAnual: { type: number }
+                        aprAnual: { type: number }

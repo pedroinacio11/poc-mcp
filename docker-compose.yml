@@ -1,0 +1,44 @@
+services:
+  produto-x:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: bash -lc "pip install -r requirements.txt && uvicorn produto_x.app:app --host 0.0.0.0 --port 8001"
+    ports:
+      - "8001:8001"
+
+  integrador-x:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      - URL_BASE_PRODUTO=http://produto-x:8001
+    command: bash -lc "pip install -r requirements.txt && uvicorn integrador_produto_x.app:app --host 0.0.0.0 --port 8002"
+    depends_on:
+      - produto-x
+    ports:
+      - "8002:8002"
+
+  hub:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      - URL_INTEGRADOR_PRODUTO_X=http://integrador-x:8002/interno/integradores/produto-x/ofertas
+    command: bash -lc "pip install -r requirements.txt && uvicorn hub_ofertas.app:app --host 0.0.0.0 --port 8000"
+    depends_on:
+      - integrador-x
+    ports:
+      - "8000:8000"
+
+  agente:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: bash -lc "pip install -r requirements.txt && uvicorn agente_api.app:app --host 0.0.0.0 --port 8010"
+    ports:
+      - "8010:8010"

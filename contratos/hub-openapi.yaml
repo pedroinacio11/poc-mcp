@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: Hub de Ofertas - Contrato (PoC)
+  version: 1.0.0
+paths:
+  /v1/ofertas/consultar:
+    post:
+      summary: Consulta ofertas elegíveis para um cliente e contexto de canal
+      operationId: consultarOfertas
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequisicaoConsultaOfertas'
+      responses:
+        "200":
+          description: Ofertas normalizadas e ordenadas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RespostaConsultaOfertas'
+components:
+  schemas:
+    RequisicaoConsultaOfertas:
+      type: object
+      required: [idRequisicao, cliente, canal, contexto]
+      properties:
+        idRequisicao: { type: string, description: "Correlation id fim-a-fim" }
+        cliente:
+          type: object
+          required: [idCliente, documento]
+          properties:
+            idCliente: { type: string }
+            documento:
+              type: object
+              required: [tipo, valor]
+              properties:
+                tipo: { type: string, enum: [CPF, CNPJ] }
+                valor: { type: string }
+        canal:
+          type: object
+          required: [nome]
+          properties:
+            nome: { type: string, enum: [APP, WEB, AGENCIA, CALLCENTER, API] }
+            idDispositivo: { type: string }
+        contexto:
+          type: object
+          properties:
+            localidade: { type: string, example: "pt-BR" }
+            valorSolicitado: { type: number, format: double }
+            prazoSolicitadoMeses: { type: integer }
+            renda: { type: number, format: double }
+            perfilRisco: { type: string, enum: [BAIXO, MEDIO, ALTO] }
+            preferencias:
+              type: object
+              properties:
+                priorizarMenorTaxa: { type: boolean, default: true }
+                priorizarMenorParcela: { type: boolean, default: false }
+
+    RespostaConsultaOfertas:
+      type: object
+      required: [idRequisicao, ofertas, ranking]
+      properties:
+        idRequisicao: { type: string }
+        ofertas:
+          type: array
+          items: { $ref: '#/components/schemas/OfertaHub' }
+        ranking: { $ref: '#/components/schemas/MetadadosRanking' }
+        avisos:
+          type: array
+          items: { type: string }
+
+    OfertaHub:
+      type: object
+      required: [idOfertaHub, produto, tipo, financeiro, precificacao, elegibilidade, score]
+      properties:
+        idOfertaHub: { type: string }
+        produto:
+          type: object
+          required: [codigoProduto, provedor]
+          properties:
+            codigoProduto: { type: string }
+            provedor: { type: string }
+        tipo: { type: string, enum: [EMPRESTIMO_PESSOAL, PARCELADO_CARTAO, HOME_EQUITY, FINANCIAMENTO_AUTO] }
+        financeiro:
+          type: object
+          required: [valor, prazoMeses, parcela, moeda]
+          properties:
+            valor: { type: number, format: double }
+            prazoMeses: { type: integer }
+            parcela: { type: number, format: double }
+            moeda: { type: string, example: "BRL" }
+        precificacao:
+          type: object
+          required: [taxaMensal, aprAnual, cetAnual]
+          properties:
+            taxaMensal: { type: number, format: double }
+            aprAnual: { type: number, format: double }
+            cetAnual: { type: number, format: double }
+        tarifas:
+          type: array
+          items:
+            type: object
+            required: [codigo, valor]
+            properties:
+              codigo: { type: string }
+              valor: { type: number, format: double }
+        elegibilidade:
+          type: object
+          required: [status]
+          properties:
+            status: { type: string, enum: [ELEGIVEL, INELEGIVEL, CONDICIONAL] }
+            motivos:
+              type: array
+              items: { type: string }
+        tags:
+          type: array
+          items: { type: string }
+        score:
+          type: object
+          required: [scoreFinal, detalhamento]
+          properties:
+            scoreFinal: { type: number, format: double }
+            detalhamento:
+              type: object
+              properties:
+                scorePreco: { type: number, format: double }
+                scoreParcela: { type: number, format: double }
+                scorePrazo: { type: number, format: double }
+                scoreRisco: { type: number, format: double }
+
+    MetadadosRanking:
+      type: object
+      required: [estrategia, ordenacao]
+      properties:
+        estrategia: { type: string }
+        ordenacao:
+          type: array
+          items: { type: string }

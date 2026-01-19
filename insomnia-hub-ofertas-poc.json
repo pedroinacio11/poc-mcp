@@ -1,0 +1,102 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-01-19T22:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023",
+  "resources": [
+    {
+      "_id": "wrk_hub_ofertas",
+      "_type": "workspace",
+      "name": "Hub de Ofertas + Agent (PoC)",
+      "description": "Cole\u00e7\u00e3o Insomnia para testar Hub, Integrador, Produto e Agent"
+    },
+    {
+      "_id": "env_local",
+      "_type": "environment",
+      "parentId": "wrk_hub_ofertas",
+      "name": "Local",
+      "data": {
+        "hub_url": "http://localhost:8000",
+        "integrador_x_url": "http://localhost:8002",
+        "produto_x_url": "http://localhost:8001",
+        "agent_url": "http://localhost:8010"
+      }
+    },
+    {
+      "_id": "req_produto_x",
+      "_type": "request",
+      "parentId": "wrk_hub_ofertas",
+      "name": "Produto X - Consultar ofertas",
+      "method": "GET",
+      "url": "{{ _.produto_x_url }}/ofertas?cpf=12345678901&valor=15000"
+    },
+    {
+      "_id": "req_integrador_x",
+      "_type": "request",
+      "parentId": "wrk_hub_ofertas",
+      "name": "Integrador Produto X - Consultar ofertas",
+      "method": "POST",
+      "url": "{{ _.integrador_x_url }}/interno/integradores/produto-x/ofertas",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idRequisicao\": \"req-int-001\",\n  \"cliente\": {\n    \"idCliente\": \"c-123\",\n    \"documento\": {\n      \"tipo\": \"CPF\",\n      \"valor\": \"12345678901\"\n    }\n  },\n  \"canal\": {\n    \"nome\": \"APP\"\n  },\n  \"contexto\": {\n    \"valorSolicitado\": 15000,\n    \"prazoSolicitadoMeses\": 24,\n    \"perfilRisco\": \"MEDIO\"\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_hub",
+      "_type": "request",
+      "parentId": "wrk_hub_ofertas",
+      "name": "Hub - Consultar ofertas",
+      "method": "POST",
+      "url": "{{ _.hub_url }}/v1/ofertas/consultar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idRequisicao\": \"req-hub-001\",\n  \"cliente\": {\n    \"idCliente\": \"c-123\",\n    \"documento\": {\n      \"tipo\": \"CPF\",\n      \"valor\": \"12345678901\"\n    }\n  },\n  \"canal\": {\n    \"nome\": \"APP\",\n    \"idDispositivo\": \"iphone-xyz\"\n  },\n  \"contexto\": {\n    \"localidade\": \"pt-BR\",\n    \"valorSolicitado\": 15000,\n    \"prazoSolicitadoMeses\": 24,\n    \"renda\": 8500,\n    \"perfilRisco\": \"MEDIO\",\n    \"preferencias\": {\n      \"priorizarMenorTaxa\": true,\n      \"priorizarMenorParcela\": false\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_agent_tools",
+      "_type": "request",
+      "parentId": "wrk_hub_ofertas",
+      "name": "Agent - Listar ferramentas",
+      "method": "GET",
+      "url": "{{ _.agent_url }}/ferramentas"
+    },
+    {
+      "_id": "req_agent_contrato",
+      "_type": "request",
+      "parentId": "wrk_hub_ofertas",
+      "name": "Agent - Obter contrato do Hub",
+      "method": "POST",
+      "url": "{{ _.agent_url }}/chat",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idUsuario\": \"squad-a\",\n  \"mensagem\": \"Me mostre o contrato do Hub\"\n}"
+      }
+    },
+    {
+      "_id": "req_agent_template",
+      "_type": "request",
+      "parentId": "wrk_hub_ofertas",
+      "name": "Agent - Gerar template integrador Produto Y",
+      "method": "POST",
+      "url": "{{ _.agent_url }}/chat",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idUsuario\": \"squad-a\",\n  \"mensagem\": \"Gera o template do integrador do Produto Y\"\n}"
+      }
+    },
+    {
+      "_id": "req_agent_validar",
+      "_type": "request",
+      "parentId": "wrk_hub_ofertas",
+      "name": "Agent - Validar exemplo",
+      "method": "POST",
+      "url": "{{ _.agent_url }}/chat",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"mensagem\": \"Valida um exemplo de resposta no schema do Hub\"\n}"
+      }
+    }
+  ]
+}
